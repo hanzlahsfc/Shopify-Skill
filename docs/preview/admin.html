@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polaris admin stylesheet preview</title>
+  <link rel="stylesheet" href="../../skills/shopify-store/assets/polaris-admin.css">
+  <style>
+    body { margin: 0; }
+    .preview-note {
+      background: #111;
+      color: #b5b5b5;
+      text-align: center;
+      padding: 6px 12px;
+      font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-note">Preview of assets/polaris-admin.css with sample markup</div>
+  <div class="adm">
+    <header class="adm-top">
+      <a class="adm-brand" href="#"><span class="adm-brand__mark">S</span> Sample Store</a>
+      <input class="adm-topsearch" placeholder="Search" aria-label="Search">
+      <div class="adm-top__right">
+        <span class="adm-publish">Online Store</span>
+        <div class="adm-avatar">A</div>
+      </div>
+    </header>
+    <div class="adm-body">
+      <aside class="adm-side">
+        <nav>
+          <a class="adm-nav" href="#">Home</a>
+          <a class="adm-nav active" href="#">Orders <span class="adm-nav__count">2</span></a>
+          <a class="adm-nav" href="#">Products</a>
+          <a class="adm-nav adm-nav--sub" href="#">Collections</a>
+          <a class="adm-nav" href="#">Inventory</a>
+          <a class="adm-nav" href="#">Customers</a>
+          <a class="adm-nav" href="#">Discounts</a>
+          <div class="adm-side__label">Sales channels</div>
+          <a class="adm-nav" href="#">Online Store</a>
+        </nav>
+        <div class="adm-side__foot">
+          <a class="adm-nav" href="#">Settings</a>
+        </div>
+      </aside>
+      <main class="adm-main">
+        <div class="adm-page adm-page--wide">
+          <div class="adm-head">
+            <h1>Orders</h1>
+            <div class="adm-head__actions">
+              <button class="adm-btn adm-btn--ghost">Export</button>
+              <button class="adm-btn">Create order</button>
+            </div>
+          </div>
+          <div class="adm-kpis">
+            <div class="adm-kpi"><small>Orders today</small><strong>4</strong></div>
+            <div class="adm-kpi"><small>Pending</small><strong>2</strong></div>
+            <div class="adm-kpi"><small>COD to collect</small><strong>Rs 18,400</strong></div>
+          </div>
+          <div class="adm-card adm-card--flush">
+            <div class="adm-tabs">
+              <button class="adm-tab active">All</button>
+              <button class="adm-tab">Pending</button>
+              <button class="adm-tab">Confirmed</button>
+              <button class="adm-tab">Dispatched</button>
+            </div>
+            <div class="adm-filterbar">
+              <input class="adm-search" placeholder="Search orders">
+            </div>
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>City</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Fulfillment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="clickable">
+                  <td><a href="#">ST-1001</a></td>
+                  <td>Sample Customer</td>
+                  <td>Lahore</td>
+                  <td>Rs 8,499</td>
+                  <td><span class="adm-badge adm-badge--unpaid">Unpaid</span></td>
+                  <td><span class="adm-badge adm-badge--pending">Pending</span></td>
+                </tr>
+                <tr class="clickable">
+                  <td><a href="#">ST-1002</a></td>
+                  <td>Sample Customer</td>
+                  <td>Karachi</td>
+                  <td>Rs 3,499</td>
+                  <td><span class="adm-badge adm-badge--paid">Paid</span></td>
+                  <td><span class="adm-badge adm-badge--confirmed">Confirmed</span></td>
+                </tr>
+                <tr class="clickable">
+                  <td><a href="#">ST-1003</a></td>
+                  <td>Sample Customer</td>
+                  <td>Islamabad</td>
+                  <td>Rs 12,250</td>
+                  <td><span class="adm-badge adm-badge--cod">COD</span></td>
+                  <td><span class="adm-badge adm-badge--dispatched">Dispatched</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

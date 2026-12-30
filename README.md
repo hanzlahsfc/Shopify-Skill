@@ -1,61 +1,47 @@
 # Shopify Skill
 
-An agent skill for building production-grade online stores that are indistinguishable
-from Shopify: a Dawn-standard storefront, a Polaris-style admin, and a secure commerce
-backend with server-side pricing, per-variant inventory, discounts, cash on delivery,
-confirmation emails and receipt printing.
+Agent skill that guides a coding assistant to build a custom online store with a Dawn-style storefront, a Polaris-style admin, and a commerce backend.
 
-Distilled from building and shipping a real store end to end - including the mistakes -
-so your agent ships the same quality without repeating them.
+![Storefront preview rendered from the bundled Dawn stylesheet](docs/storefront-preview.png)
 
-## What you get
+![Admin preview rendered from the bundled Polaris stylesheet](docs/admin-preview.png)
 
-- **`shopify-store`** - the skill. Invoke it for any "build me a store" request:
+The images above are local renders of `assets/dawn-base.css` and `assets/polaris-admin.css` with sample markup. They are not a deployed store.
 
-  ```
-  /shopify-store sunglasses brand for Pakistan, COD, with admin backend
-  ```
+## Features
 
-  or just describe the store; the description makes the skill auto-trigger for agents
-  that support it.
+- Skill playbook in `skills/shopify-store/SKILL.md` that routes to reference files for storefront, admin, backend, localization, and QA
+- Dawn storefront rules: layout, product cards, product page, cart drawer, and standalone checkout
+- Polaris admin rules: orders, products, media, inventory, customers, discounts, settings, and printable receipts
+- Commerce backend contract: server-side pricing, per-variant stock, discount checks, cash on delivery, order email, and admin-only access
+- Reusable assets: Dawn CSS, Polaris admin CSS, and an idempotent Supabase schema with row-level security
+- Localization notes, including money formats and a Pakistan cash-on-delivery preset
+- QA gate and a list of pitfalls recorded from earlier builds
 
-## How it works
+## Tech stack
 
-`SKILL.md` is a short playbook that routes to deeper reference files, so the agent only
-loads what it is building at that step:
+This repository is documentation, CSS, and SQL. The skill's default stack for a store built from it is:
 
-```
-SKILL.md                    workflow, anti-slop rules, definition of done
-references/
-  storefront-dawn.md        layout system, components, every page's anatomy, imagery, copy
-  admin-polaris.md          the admin look and every page's features
-  backend-commerce.md       schema, RLS, order function contract, realtime, email,
-                            admin subdomain, secrets model
-  localization.md           money formats by market + a proven Pakistan/COD preset
-  qa-and-pitfalls.md        release gate + real bugs and their fixes
-assets/
-  dawn-base.css             Dawn tokens, buttons, floating-label fields, cards, price
-  polaris-admin.css         complete Polaris-style admin stylesheet
-  schema.sql                Supabase schema + admin-allowlist RLS + realtime + media bucket
-```
+- Next.js App Router with static export
+- Vercel
+- Supabase (Postgres, Auth, Storage, Realtime, Edge Functions)
+- Resend for order email
 
-The assets are working code, not sketches: `schema.sql` is verified idempotent
-(Postgres 16) and both stylesheets come from a store deployed in production.
+The CSS and SQL assets are framework-agnostic.
 
-## Installation
+## Setup
 
-### Devin CLI / Devin Desktop
+Install the skill into a coding agent. There is no app server to start in this repository.
+
+### Devin
 
 ```bash
 devin plugins install hanzlahsfc/Shopify-Skill
 ```
 
-Or copy `skills/shopify-store` into `.devin/skills/` for one project, or
-`~/.config/devin/skills/` (`%APPDATA%\devin\skills\` on Windows) for all projects.
+Or copy `skills/shopify-store` into `.devin/skills/` for one project, or `~/.config/devin/skills/` (`%APPDATA%\devin\skills\` on Windows) for all projects.
 
 ### Claude Code
-
-Register the repo as a plugin marketplace:
 
 ```
 /plugin marketplace add hanzlahsfc/Shopify-Skill
@@ -66,40 +52,47 @@ Or copy `skills/shopify-store` into `~/.claude/skills/` or `.claude/skills/`.
 
 ### Other agents
 
-Copy `skills/shopify-store/` anywhere your agent reads skills or instructions
-(Codex `AGENTS.md`, Cursor rules, Windsurf rules...). `SKILL.md` links to the rest.
+Copy `skills/shopify-store/` into the agent's skills or instructions path and point it at `SKILL.md`.
 
-## What's inside the skill
+## Use
 
-- **Storefront like Dawn** - image banner, featured collection, collection facets +
-  filter drawer, variant-swapping PDP with sticky add-to-cart, cart drawer, and a
-  standalone Shopify-style checkout that lives outside the store chrome.
-- **Admin like Polaris** - dark top bar, sidebar with live order counts, orders with a
-  COD status workflow and 80mm thermal / A4 receipts, product editor with drag-and-drop
-  media manager and variants, collections, inventory, customers, discounts, settings.
-- **A backend that is real** - orders priced server-side from the database (client
-  totals are never trusted), per-variant stock decrement, server-validated discount
-  codes, admin-allowlist RLS, realtime new-order feed, Resend order emails.
-- **The "not AI slop" rules** - no cream-and-terracotta palettes, serif display fonts,
-  arch heroes, marquee tickers, floating stat chips, eyebrow labels, em dashes, or dead
-  buttons. White canvas, square buttons, floating labels, uniform product photography.
-- **Pitfalls, pre-solved** - realtime channel-name crashes, the "any authenticated user"
-  RLS hole, `PGRST205` bootstrap ordering, price-string corruption, stale carts after
-  catalog changes, and more.
+```
+/shopify-store sunglasses brand for Pakistan, COD, with admin backend
+```
 
-## Default stack
+Or describe the store. Agents that support skill triggers can pick it up from that description.
 
-Next.js (App Router, static export) on Vercel + Supabase (Postgres, Auth, Storage,
-Realtime, Edge Functions) + Resend for order email. The design and commerce conventions
-transfer to any stack; the assets are framework-agnostic CSS and SQL.
+## Environment variables
+
+This repository does not read `.env` files. A store built from the skill should keep credentials in environment variables, using [`.env.example`](.env.example) as the placeholder list:
+
+| Variable | Where it belongs |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Browser |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser |
+| `NEXT_PUBLIC_SUPABASE_FUNCTION_URL` | Browser |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only |
+| `SUPABASE_DB_URL` | Server only |
+| `RESEND_API_KEY` | Server only |
+| `RESEND_FROM` | Server only |
+| `VERCEL_DEPLOY_HOOK` | Server only |
+
+Copy `.env.example` to `.env` in the store project and replace the placeholders. Do not commit `.env`.
+
+## Tests
+
+There is no automated test suite in this repository.
+
+To check the schema asset, apply `skills/shopify-store/assets/schema.sql` twice against Postgres 16. The file expects Supabase objects for `auth`, `storage`, and the `supabase_realtime` publication. [CONTRIBUTING.md](CONTRIBUTING.md) describes a throwaway Postgres container for that check.
 
 ## Repository structure
 
 ```
 .
-├── .claude-plugin/           plugin + marketplace manifests
-├── skills/
-│   └── shopify-store/        the skill itself
+├── .claude-plugin/           plugin and marketplace manifests
+├── docs/                     README previews of the bundled stylesheets
+├── skills/shopify-store/     the skill, references, CSS, and schema
+├── .env.example
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
@@ -107,10 +100,8 @@ transfer to any stack; the assets are framework-agnostic CSS and SQL.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Rules distilled from real builds are welcome;
-generic advice is not - everything here should either come from a shipped store or be
-verified against one.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
